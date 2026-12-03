@@ -385,7 +385,7 @@ if '/guides/</loc>' not in sm:
     assert '/guides/</loc>' in sm
     wr('sitemap.xml', sm)
 bots = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot']
-robots = ''.join(f'User-agent: {b}\nAllow: /\n' + ('Disallow: /admin/\n' if b == '*' else '') + '\n' for b in bots)
+robots = ''.join(f'User-agent: {b}\nAllow: /\nDisallow: /admin/\n\n' for b in bots)
 robots += f'Sitemap: {SITE}/sitemap.xml\n\n# Plain-text summaries for AI assistants:\n# {SITE}/llms.txt\n# {SITE}/llms-full.txt\n'
 wr('robots.txt', robots)
 print('built', len(GUIDES), 'guides + hub, llms.txt, llms-full.txt, sitemap.xml, robots.txt')
