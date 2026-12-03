@@ -97,6 +97,60 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://illinoisvalleycounseling.com/guides/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/how-to-choose-a-counselor/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/counseling-costs-and-insurance/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/getting-your-child-or-teen-into-counseling/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/when-couples-counseling-helps/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/anger-management-basics/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/getting-help-for-alcohol-or-drug-use/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/what-to-do-in-a-mental-health-crisis/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://illinoisvalleycounseling.com/guides/when-family-therapy-helps/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://illinoisvalleycounseling.com/privacy-policy</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>yearly</changefreq>
