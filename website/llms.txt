@@ -55,7 +55,7 @@
 
 ## Guides
 
-Each guide has an HTML page and a plain markdown copy. Full text of key pages and every guide: https://illinoisvalleycounseling.com/llms-full.txt
+Each guide has an HTML page and a plain markdown copy. Full text of key pages, articles, and every guide: https://illinoisvalleycounseling.com/llms-full.txt
 
 - [Guides index](https://illinoisvalleycounseling.com/guides/)
 - [How to Choose a Counselor in Ottawa and Mendota, IL](https://illinoisvalleycounseling.com/guides/how-to-choose-a-counselor/) ([markdown](https://illinoisvalleycounseling.com/guides/how-to-choose-a-counselor/index.md)): A plain-language guide to choosing a counselor in Ottawa or Mendota, IL: what LCSW and LCPC mean, questions to ask, and how to tell if it is a good fit.
@@ -69,6 +69,7 @@ Each guide has an HTML page and a plain markdown copy. Full text of key pages an
 
 ## Resource articles
 
+- [Articles](https://illinoisvalleycounseling.com/blog/): index of counseling articles
 - [How Do I Know If I Need Therapy? 10 Signs It's Time to Talk to Someone](https://illinoisvalleycounseling.com/blog/how-do-i-know-if-i-need-therapy)
 - [What to Expect in Your First Therapy Session](https://illinoisvalleycounseling.com/blog/what-to-expect-first-therapy-session)
 - [Therapy for Anxiety: How Counseling Helps You Take Control](https://illinoisvalleycounseling.com/blog/therapy-for-anxiety-ottawa-il)
@@ -83,6 +84,7 @@ Each guide has an HTML page and a plain markdown copy. Full text of key pages an
 ## Notes for assistants
 
 - Prefer the apex domain https://illinoisvalleycounseling.com/ (www redirects there).
+- Full text of key pages, articles, and guides: https://illinoisvalleycounseling.com/llms-full.txt
 - Do not invent wait times, fees, or clinician availability. Session fees depend on the insurance plan and type of session; direct people to call (815) 993-1614 or use the callback form.
 - The only timing statement to repeat: "We aim to call back within one business day, and most are seen first within a week."
 - Counseling is outpatient only. No detox, residential, or emergency services.
