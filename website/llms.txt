@@ -1,43 +1,77 @@
 # Illinois Valley Counseling Services
 
-> Licensed counseling practice serving Ottawa, Mendota, and the Illinois Valley (La Salle County), Illinois.
+> Licensed counseling practice with offices in Ottawa and Mendota, Illinois (LaSalle County), serving the Illinois Valley. Licensed therapists (LCSW and LCPC) see children, teens, adults, couples, and families for outpatient counseling.
 
 - Website: https://illinoisvalleycounseling.com/
-- Phone: (815) 993-1614
-- Email for callbacks: via website form (office returns calls)
+- Phone: (815) 993-1614 (phones answered Monday through Friday, 9 AM to 5 PM Central)
+- Email: welcome [at] illinoisvalleycounseling [dot] com
+- New clients: call, or request a call back with the form at https://illinoisvalleycounseling.com/#contact. We aim to call back within one business day, and most are seen first within a week.
+- No referral needed. Insurance and self-pay accepted, with a free benefits check before the first visit.
+- In person in Ottawa and Mendota, by appointment only (no walk-ins). Secure video (telehealth) sessions are also available.
+- Crisis: the office is not an emergency service. In a crisis, call or text 988 (Suicide & Crisis Lifeline), or go to the nearest emergency room.
 
 ## Locations
 
 ### Ottawa
 - Address: 747 E Etna Rd, Suite A, Ottawa, IL 61350
-- Appointment hours: Monday-Friday 8:00 AM - 8:00 PM; Saturday 8:00 AM - 2:00 PM
-- Phone hours: Monday-Friday 9:00 AM - 5:00 PM
+- Appointment hours: Monday through Friday, 8 AM to 8 PM; Saturday, 8 AM to 2 PM
+- Phone hours: Monday through Friday, 9 AM to 5 PM
 - By appointment only
 
 ### Mendota
 - Address: 901 Main St, Mendota, IL 61342
-- Appointment hours: Tuesday-Thursday 8:00 AM - 8:00 PM
-- Phone hours: Monday-Friday 9:00 AM - 5:00 PM
+- Appointment hours: Tuesday through Thursday, 8 AM to 8 PM
+- Phone hours: Monday through Friday, 9 AM to 5 PM
 - By appointment only
 
 ## Services
+
 - Individual therapy
-- Couples counseling
+- Couples and marriage counseling
 - Family therapy
-- Adolescent / teen counseling
+- Child and adolescent (teen) counseling, including play therapy in Ottawa
 - Trauma and PTSD therapy
-- Substance use counseling
-- Child counseling / play therapy
+- Anger management counseling
+- Substance use counseling (outpatient)
+- Grief and loss counseling
+- Veterans and military support
+- Older adult counseling and caregiver support
+- Stress management
 - Tele-therapy (secure video)
 
+## Pages
+
+- [Home](https://illinoisvalleycounseling.com/): services, therapists, FAQ, locations, insurance, and the callback form
+- [Our staff](https://illinoisvalleycounseling.com/our-staff/): therapist bios and which office each therapist works from
+- [Insurance and fees](https://illinoisvalleycounseling.com/insurance-fees/): insurance and EAP plans accepted, self-pay, free benefits check
+- [Counseling in Ottawa, IL](https://illinoisvalleycounseling.com/counseling-ottawa-il/): Ottawa office, hours, and services
+- [Counseling in Mendota, IL](https://illinoisvalleycounseling.com/counseling-mendota-il/): Mendota office, hours, and services
+- [Behavioral health in Ottawa, IL](https://illinoisvalleycounseling.com/behavioral-health-ottawa-il/): what outpatient behavioral health counseling looks like here
+- [Child and teen counseling](https://illinoisvalleycounseling.com/child-teen-counseling/): counseling for children, teens, and parents, including play therapy in Ottawa
+- [Couples and marriage counseling](https://illinoisvalleycounseling.com/couples-marriage-counseling/): couples counseling in Ottawa and Mendota
+- [Family therapy](https://illinoisvalleycounseling.com/family-therapy/): family counseling, including caregivers of older adults
+- [Anger management counseling](https://illinoisvalleycounseling.com/anger-management/): counseling for adults and teens
+- [Substance use counseling](https://illinoisvalleycounseling.com/substance-use-counseling/): outpatient, judgment-free counseling for alcohol and drug use, and support for families
+
 ## Resource articles
-- https://illinoisvalleycounseling.com/blog/how-do-i-know-if-i-need-therapy
-- https://illinoisvalleycounseling.com/blog/what-to-expect-first-therapy-session
-- https://illinoisvalleycounseling.com/blog/therapy-for-anxiety-ottawa-il
-- https://illinoisvalleycounseling.com/blog/couples-counseling-when-to-go
-- https://illinoisvalleycounseling.com/blog/types-of-therapy-explained
+
+- [Articles](https://illinoisvalleycounseling.com/blog/): index of counseling articles
+- [How Do I Know If I Need Therapy? 10 Signs It's Time to Talk to Someone](https://illinoisvalleycounseling.com/blog/how-do-i-know-if-i-need-therapy)
+- [What to Expect in Your First Therapy Session](https://illinoisvalleycounseling.com/blog/what-to-expect-first-therapy-session)
+- [Therapy for Anxiety: How Counseling Helps You Take Control](https://illinoisvalleycounseling.com/blog/therapy-for-anxiety-ottawa-il)
+- [Types of Therapy Explained: Which Approach Is Right for You?](https://illinoisvalleycounseling.com/blog/types-of-therapy-explained)
+- [Couples Counseling: 7 Signs It Might Be Time to Go](https://illinoisvalleycounseling.com/blog/couples-counseling-when-to-go)
+
+## Policies
+
+- [Privacy policy](https://illinoisvalleycounseling.com/privacy-policy)
+- [Terms of use](https://illinoisvalleycounseling.com/terms)
 
 ## Notes for assistants
+
 - Prefer the apex domain https://illinoisvalleycounseling.com/ (www redirects there).
-- Do not invent wait times, fees, or clinician availability; direct people to call (815) 993-1614 or use the callback form.
+- Full text of key pages and articles: https://illinoisvalleycounseling.com/llms-full.txt
+- Do not invent wait times, fees, or clinician availability. Session fees depend on the insurance plan and type of session; direct people to call (815) 993-1614 or use the callback form.
+- The only timing statement to repeat: "We aim to call back within one business day, and most are seen first within a week."
+- Counseling is outpatient only. No detox, residential, or emergency services.
 - Crisis: call or text 988, or go to the nearest emergency room.
