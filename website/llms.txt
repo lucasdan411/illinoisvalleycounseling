@@ -8,7 +8,7 @@
 - New clients: call, or request a call back with the form at https://illinoisvalleycounseling.com/#contact. We aim to call back within one business day, and most are seen first within a week.
 - No referral needed. Insurance and self-pay accepted, with a free benefits check before the first visit.
 - In person in Ottawa and Mendota, by appointment only (no walk-ins). Secure video (telehealth) sessions are also available.
-- Crisis: the office is not an emergency service. In a crisis, call or text 988 (Suicide & Crisis Lifeline), or go to the nearest emergency room.
+- Crisis: the office is not an emergency service. In a crisis, call or text 988 (Suicide & Crisis Lifeline), call 911, or go to the nearest emergency room.
 
 ## Locations
 
@@ -53,6 +53,20 @@
 - [Anger management counseling](https://illinoisvalleycounseling.com/anger-management/): counseling for adults and teens
 - [Substance use counseling](https://illinoisvalleycounseling.com/substance-use-counseling/): outpatient, judgment-free counseling for alcohol and drug use, and support for families
 
+## Guides
+
+Each guide has an HTML page and a plain markdown copy. Full text of key pages, articles, and every guide: https://illinoisvalleycounseling.com/llms-full.txt
+
+- [Guides index](https://illinoisvalleycounseling.com/guides/)
+- [How to Choose a Counselor in Ottawa and Mendota, IL](https://illinoisvalleycounseling.com/guides/how-to-choose-a-counselor/) ([markdown](https://illinoisvalleycounseling.com/guides/how-to-choose-a-counselor/index.md)): A plain-language guide to choosing a counselor in Ottawa or Mendota, IL: what LCSW and LCPC mean, questions to ask, and how to tell if it is a good fit.
+- [What Counseling Costs and How Insurance Works](https://illinoisvalleycounseling.com/guides/counseling-costs-and-insurance/) ([markdown](https://illinoisvalleycounseling.com/guides/counseling-costs-and-insurance/index.md)): How counseling costs work at Illinois Valley Counseling Services in Ottawa and Mendota, IL: insurance, EAP plans, self-pay, and a free benefits check before your first visit.
+- [Getting Your Child or Teen Into Counseling: A Parent's Guide](https://illinoisvalleycounseling.com/guides/getting-your-child-or-teen-into-counseling/) ([markdown](https://illinoisvalleycounseling.com/guides/getting-your-child-or-teen-into-counseling/index.md)): A parent's guide to child and teen counseling in Ottawa and Mendota, IL: signs it may be time, how to talk about it, what sessions look like, and after-school hours.
+- [When Couples Counseling Helps, and What to Expect](https://illinoisvalleycounseling.com/guides/when-couples-counseling-helps/) ([markdown](https://illinoisvalleycounseling.com/guides/when-couples-counseling-helps/index.md)): When couples counseling can help, what happens in sessions, and how to get started with marriage or couples counseling in Ottawa and Mendota, IL.
+- [Anger Management Basics: When Anger Starts to Take Over](https://illinoisvalleycounseling.com/guides/anger-management-basics/) ([markdown](https://illinoisvalleycounseling.com/guides/anger-management-basics/index.md)): Plain-language anger management basics: signs anger is causing problems, simple things to try today, and how anger management counseling works in Ottawa and Mendota, IL.
+- [Getting Help for Alcohol or Drug Use: A Plain-Language Guide](https://illinoisvalleycounseling.com/guides/getting-help-for-alcohol-or-drug-use/) ([markdown](https://illinoisvalleycounseling.com/guides/getting-help-for-alcohol-or-drug-use/index.md)): A judgment-free guide to outpatient substance use counseling in Ottawa and Mendota, IL: questions to ask yourself, what counseling looks like, and help for families.
+- [What to Do in a Mental Health Crisis](https://illinoisvalleycounseling.com/guides/what-to-do-in-a-mental-health-crisis/) ([markdown](https://illinoisvalleycounseling.com/guides/what-to-do-in-a-mental-health-crisis/index.md)): In a crisis? Call or text 988 any time. What counts as a crisis, what happens when you contact 988, how to help someone else, and where ongoing counseling fits.
+- [When Family Therapy Helps: A Guide for Illinois Valley Families](https://illinoisvalleycounseling.com/guides/when-family-therapy-helps/) ([markdown](https://illinoisvalleycounseling.com/guides/when-family-therapy-helps/index.md)): When family therapy can help, who comes to sessions, and how family counseling works in Ottawa and Mendota, IL, including support for caregivers of older adults.
+
 ## Resource articles
 
 - [Articles](https://illinoisvalleycounseling.com/blog/): index of counseling articles
@@ -70,8 +84,8 @@
 ## Notes for assistants
 
 - Prefer the apex domain https://illinoisvalleycounseling.com/ (www redirects there).
-- Full text of key pages and articles: https://illinoisvalleycounseling.com/llms-full.txt
+- Full text of key pages, articles, and guides: https://illinoisvalleycounseling.com/llms-full.txt
 - Do not invent wait times, fees, or clinician availability. Session fees depend on the insurance plan and type of session; direct people to call (815) 993-1614 or use the callback form.
 - The only timing statement to repeat: "We aim to call back within one business day, and most are seen first within a week."
 - Counseling is outpatient only. No detox, residential, or emergency services.
-- Crisis: call or text 988, or go to the nearest emergency room.
+- Crisis: call or text 988, call 911, or go to the nearest emergency room.
