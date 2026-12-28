@@ -18,6 +18,9 @@ const GADS_FORM_FLAG = 'ivcs_gads_callback_form';
 const FORM_LABEL = 'AW-18513555206/neEhCKDX3KMdEIbe-ftE';
 
 let postCount = 0;
+const postBodies = [];
+// Response the mock FormSubmit returns: 'ok' | 'success-false' | 'boolean-ok'
+let mockMode = 'ok';
 
 function contentType(filePath) {
   if (filePath.endsWith('.html')) return 'text/html; charset=utf-8';
@@ -38,8 +41,15 @@ function createServer() {
       req.on('end', () => {
         setTimeout(() => {
           postCount += 1;
+          postBodies.push(body);
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, got: body.length }));
+          if (mockMode === 'success-false') {
+            res.end(JSON.stringify({ success: 'false', message: 'Make sure you open this page through a web server, FormSubmit will not work in pages browsed as HTML files.' }));
+          } else if (mockMode === 'boolean-ok') {
+            res.end(JSON.stringify({ success: true, message: 'ok' }));
+          } else {
+            res.end(JSON.stringify({ success: 'true', message: 'The form was submitted successfully.' }));
+          }
         }, 400);
       });
       return;
@@ -135,6 +145,15 @@ async function runBrowserTests() {
   await navigated;
   assert.equal(postCount, 1, 'exactly one POST to mock FormSubmit');
 
+  // The POST body must carry the visitor's details (fields must be read before the form is disabled).
+  const sent = JSON.parse(postBodies[0] || '{}');
+  assert.equal(sent.name, 'Test User', 'POST body contains name');
+  assert.equal(sent.phone, '8155551234', 'POST body contains phone');
+  assert.ok('preferred_time' in sent, 'POST body contains preferred_time');
+  assert.equal(sent.office, 'Ottawa', 'POST body contains hidden office field');
+  assert.equal(sent._subject, 'New callback request from Illinois Valley Counseling website');
+  assert.equal(sent._next, undefined, '_next stripped from AJAX payload');
+
   const events = await page.evaluate(() => sessionStorage.getItem('__test_ivcs_event'));
   assert.equal(events, '1', 'one ivcs:callback-submitted event');
 
@@ -157,6 +176,71 @@ async function runBrowserTests() {
   assert.match(errText, /993-1614/);
   assert.equal(await form2.locator('button[type="submit"]').isEnabled(), true);
   assert.equal(postCount, 0);
+
+  // HTTP 200 with "success": "false" must be treated as a failure: error shown, form unlocked,
+  // no redirect, no tracking event, no Google Ads flag.
+  postCount = 0;
+  postBodies.length = 0;
+  mockMode = 'success-false';
+  const page3 = await context.newPage();
+  await page3.goto(`${BASE}/counseling-ottawa-il/`);
+  const form3 = page3.locator('form.quick-callback[data-callback-form="top"]');
+  await form3.locator('input[name="name"]').fill('False User');
+  await form3.locator('input[name="phone"]').fill('8155550000');
+  await form3.locator('button[type="submit"]').click();
+  await page3.waitForSelector('.ivcs-callback-error');
+  await page3.waitForTimeout(500);
+  assert.equal(postCount, 1, 'one POST attempted in success:false case');
+  const sent3 = JSON.parse(postBodies[0] || '{}');
+  assert.equal(sent3.name, 'False User');
+  assert.equal(sent3.phone, '8155550000');
+  assert.match(page3.url(), /counseling-ottawa-il/, 'no redirect on success:false');
+  assert.match(await page3.locator('.ivcs-callback-error').textContent(), /993-1614/);
+  assert.equal(await form3.locator('button[type="submit"]').isEnabled(), true, 'button re-enabled on success:false');
+  assert.equal(await form3.locator('input[name="name"]').isEnabled(), true, 'fields re-enabled on success:false');
+  assert.equal(await page3.evaluate(() => sessionStorage.getItem('__test_ivcs_event')), null, 'no ivcs:callback-submitted on success:false');
+  assert.equal(await page3.evaluate(() => sessionStorage.getItem('ivcs_gads_callback_form')), null, 'no Google Ads flag on success:false');
+  assert.equal(await page3.evaluate(() => sessionStorage.getItem('ivcs_callback_last_submit')), null, 'cooldown cleared on success:false');
+
+  // After a success:false failure the visitor can retry, and a boolean success:true counts as success.
+  mockMode = 'boolean-ok';
+  postCount = 0;
+  postBodies.length = 0;
+  const nav3 = page3.waitForURL(/thank-you/);
+  await form3.locator('button[type="submit"]').click();
+  await nav3;
+  assert.equal(postCount, 1, 'retry after success:false sends one POST');
+  assert.equal(JSON.parse(postBodies[0]).name, 'False User', 'retry body contains name');
+
+  // Bottom form on the homepage and the homepage CTA form also send name and phone.
+  mockMode = 'ok';
+  for (const sel of ['form.quick-callback[data-callback-form="top"]', 'form#callbackForm']) {
+    postCount = 0;
+    postBodies.length = 0;
+    const ctx = await browser.newContext();
+    await ctx.addInitScript(() => {
+      const origFetch = window.fetch;
+      window.fetch = function (url, opts) {
+        if (typeof url === 'string' && url.indexOf('formsubmit.co/ajax') !== -1) {
+          return origFetch('/mock-formsubmit', opts);
+        }
+        return origFetch(url, opts);
+      };
+    });
+    const pg = await ctx.newPage();
+    await pg.goto(`${BASE}/`);
+    const f = pg.locator(sel);
+    await f.locator('input[name="name"]').fill('Home User');
+    await f.locator('input[name="phone"]').fill('8155552222');
+    const nav = pg.waitForURL(/thank-you/);
+    await f.locator('button[type="submit"]').click();
+    await nav;
+    assert.equal(postCount, 1, `one POST from ${sel}`);
+    const b = JSON.parse(postBodies[0] || '{}');
+    assert.equal(b.name, 'Home User', `${sel} body contains name`);
+    assert.equal(b.phone, '8155552222', `${sel} body contains phone`);
+    await ctx.close();
+  }
 
   await browser.close();
   server.close();

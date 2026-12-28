@@ -130,10 +130,10 @@
   function submitAjax(form) {
     submitPending = true;
     markSubmitStarted();
+    // Read the fields BEFORE locking: disabled inputs are left out of FormData.
+    var body = payloadFromForm(form);
     lockForm(form, 'Sending…');
     clearError(form);
-
-    var body = payloadFromForm(form);
     return fetch(AJAX_URL, {
       method: 'POST',
       headers: {
@@ -146,7 +146,9 @@
         return res.json().catch(function () {
           return {};
         }).then(function (json) {
-          if (!res.ok) {
+          // FormSubmit AJAX can answer HTTP 200 with "success": "false" (e.g. form not activated for AJAX).
+          var ok = json && (json.success === true || String(json.success).toLowerCase() === 'true');
+          if (!res.ok || !ok) {
             var msg = (json && json.message) || res.statusText || 'Request failed';
             throw new Error(msg);
           }
