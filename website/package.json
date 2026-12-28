@@ -1,0 +1,11 @@
+{
+  "name": "ivcs-website-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:callback-form": "node scripts/verify-callback-form.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

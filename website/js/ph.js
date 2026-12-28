@@ -110,11 +110,13 @@
     if (f.id === 'callbackForm') return 'home-cta';
     return f.id || 'form';
   }
-  document.addEventListener('submit', function (ev) {
+  document.addEventListener('ivcs:callback-submitted', function (ev) {
     try {
-      var f = ev.target;
-      if (!f || f.tagName !== 'FORM') return;
-      cap('ivcs_contact_submitted', { form: formLabel(f), page: location.pathname });
+      var d = (ev && ev.detail) || {};
+      cap('ivcs_contact_submitted', {
+        form: d.formLocation || formLabel(d.form),
+        page: location.pathname
+      });
     } catch (x) {}
-  }, true);
+  });
 })();
