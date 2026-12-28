@@ -1,15 +1,17 @@
-/* Callback forms: AJAX via FormSubmit, submit lock, bfcache guard, redirect to /thank-you.
- * Dispatches ivcs:callback-submitted on successful POST (analytics listen for that, not raw submit). */
+/* Callback forms: native POST to FormSubmit's classic endpoint, submit lock, bfcache guard.
+ * On the first valid submit the browser sends the form normally (no fetch / AJAX). Right after that,
+ * the submit button is disabled and shows "Sending...", and any later submit is blocked until the page
+ * unloads, or until about 10s pass after a back/forward-cache restore, or the visitor edits a field.
+ * Input fields are never disabled, so the native submit always carries name and phone.
+ * Dispatches ivcs:callback-submitted once on the first valid submit (Google Ads, GA4 and PostHog listen). */
 (function () {
   'use strict';
 
-  var AJAX_URL = 'https://formsubmit.co/ajax/ivcounselingservices@gmail.com';
-  var THANK_YOU = '/thank-you';
   var COOLDOWN_MS = 10000;
   var SS_LAST_SUBMIT = 'ivcs_callback_last_submit';
   var SS_GADS_FORM = 'ivcs_gads_callback_form';
-  var PHONE = '(815) 993-1614';
   var submitPending = false;
+  var unlockTimer = null;
 
   function isCallbackForm(form) {
     if (!form || form.tagName !== 'FORM') return false;
@@ -28,13 +30,17 @@
     return form.querySelector('button[type="submit"], input[type="submit"]');
   }
 
-  function recentSubmit() {
+  function lastSubmitAge() {
     try {
       var ts = parseInt(sessionStorage.getItem(SS_LAST_SUBMIT) || '0', 10);
-      return ts && Date.now() - ts < COOLDOWN_MS;
+      return ts ? Date.now() - ts : Infinity;
     } catch (e) {
-      return false;
+      return Infinity;
     }
+  }
+
+  function recentSubmit() {
+    return lastSubmitAge() < COOLDOWN_MS;
   }
 
   function markSubmitStarted() {
@@ -43,21 +49,18 @@
     } catch (e) {}
   }
 
-  function lockForm(form, label) {
+  // Only the submit button is disabled. Never disable inputs/selects: disabled fields are not submitted.
+  function lockButton(form, label) {
     form.dataset.ivcsLocked = '1';
     var btn = getSubmitBtn(form);
-    if (btn) {
-      if (!btn.dataset.ivcsLabel) {
-        btn.dataset.ivcsLabel = btn.tagName === 'INPUT' ? btn.value : btn.innerHTML;
-      }
-      btn.disabled = true;
-      btn.setAttribute('aria-disabled', 'true');
-      if (btn.tagName === 'INPUT') btn.value = label;
-      else btn.textContent = label;
+    if (!btn) return;
+    if (!btn.dataset.ivcsLabel) {
+      btn.dataset.ivcsLabel = btn.tagName === 'INPUT' ? btn.value : btn.innerHTML;
     }
-    form.querySelectorAll('input, select, textarea, button').forEach(function (el) {
-      if (el.type !== 'hidden') el.disabled = true;
-    });
+    btn.disabled = true;
+    btn.setAttribute('aria-disabled', 'true');
+    if (btn.tagName === 'INPUT') btn.value = label;
+    else btn.textContent = label;
   }
 
   function unlockForm(form) {
@@ -72,44 +75,28 @@
         else btn.innerHTML = btn.dataset.ivcsLabel;
       }
     }
-    form.querySelectorAll('input, select, textarea, button').forEach(function (el) {
-      if (el.type !== 'hidden') el.disabled = false;
-    });
-    clearError(form);
   }
 
-  function showError(form, message) {
-    var el = form.querySelector('.ivcs-callback-error');
-    if (!el) {
-      el = document.createElement('p');
-      el.className = 'ivcs-callback-error';
-      el.setAttribute('role', 'alert');
-      var btn = getSubmitBtn(form);
-      if (btn && btn.parentNode) btn.parentNode.insertBefore(el, btn.nextSibling);
-      else form.appendChild(el);
+  function unlockAll() {
+    submitPending = false;
+    if (unlockTimer) {
+      clearTimeout(unlockTimer);
+      unlockTimer = null;
     }
-    el.textContent = message;
-  }
-
-  function clearError(form) {
-    var el = form.querySelector('.ivcs-callback-error');
-    if (el) el.remove();
-  }
-
-  function payloadFromForm(form) {
-    var data = {};
-    var fd = new FormData(form);
-    fd.forEach(function (value, key) {
-      if (key === '_next') return;
-      data[key] = value;
+    document.querySelectorAll('form').forEach(function (form) {
+      if (isCallbackForm(form)) unlockForm(form);
     });
-    if (!data._subject) data._subject = 'New callback request from Illinois Valley Counseling website';
-    if (!data._template) data._template = 'box';
-    if (data._captcha === undefined) data._captcha = 'false';
-    return data;
+    try {
+      sessionStorage.removeItem(SS_LAST_SUBMIT);
+    } catch (e) {}
   }
 
-  function fireSuccess(form) {
+  function shouldBlock(form) {
+    if (submitPending || form.dataset.ivcsLocked === '1') return true;
+    return recentSubmit() && form.dataset.ivcsBfcacheLock === '1';
+  }
+
+  function fireSubmitted(form) {
     try {
       sessionStorage.setItem(SS_GADS_FORM, '1');
     } catch (e) {}
@@ -124,59 +111,6 @@
         })
       );
     } catch (e) {}
-    window.location.href = THANK_YOU;
-  }
-
-  function submitAjax(form) {
-    submitPending = true;
-    markSubmitStarted();
-    // Read the fields BEFORE locking: disabled inputs are left out of FormData.
-    var body = payloadFromForm(form);
-    lockForm(form, 'Sending…');
-    clearError(form);
-    return fetch(AJAX_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify(body)
-    })
-      .then(function (res) {
-        return res.json().catch(function () {
-          return {};
-        }).then(function (json) {
-          // FormSubmit AJAX can answer HTTP 200 with "success": "false" (e.g. form not activated for AJAX).
-          var ok = json && (json.success === true || String(json.success).toLowerCase() === 'true');
-          if (!res.ok || !ok) {
-            var msg = (json && json.message) || res.statusText || 'Request failed';
-            throw new Error(msg);
-          }
-          return json;
-        });
-      })
-      .then(function () {
-        fireSuccess(form);
-      })
-      .catch(function () {
-        submitPending = false;
-        unlockForm(form);
-        try {
-          sessionStorage.removeItem(SS_LAST_SUBMIT);
-          sessionStorage.removeItem(SS_GADS_FORM);
-        } catch (e) {}
-        showError(
-          form,
-          'Something went wrong sending your request. Please call us at ' +
-            PHONE +
-            ' or try again in a moment.'
-        );
-      });
-  }
-
-  function shouldBlock(form) {
-    if (form.dataset.ivcsLocked === '1' || submitPending) return true;
-    return recentSubmit() && form.dataset.ivcsBfcacheLock === '1';
   }
 
   document.addEventListener(
@@ -191,11 +125,19 @@
       }
 
       if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+        // Browser shows its validation message and does not submit; leave the form usable.
         return;
       }
 
-      e.preventDefault();
-      submitAjax(form);
+      // First valid submit: let the native POST proceed (no preventDefault).
+      submitPending = true;
+      markSubmitStarted();
+      form.dataset.ivcsLocked = '1';
+      fireSubmitted(form);
+      // Disable the button after this event finishes, so the form is serialized untouched.
+      setTimeout(function () {
+        lockButton(form, 'Sending\u2026');
+      }, 0);
     },
     true
   );
@@ -205,28 +147,39 @@
     function (e) {
       var form = e.target && e.target.closest && e.target.closest('form');
       if (!form || !isCallbackForm(form)) return;
-      if (form.dataset.ivcsBfcacheLock === '1') {
-        unlockForm(form);
-        try {
-          sessionStorage.removeItem(SS_LAST_SUBMIT);
-        } catch (err) {}
-      }
+      if (form.dataset.ivcsBfcacheLock === '1') unlockAll();
+    },
+    true
+  );
+  document.addEventListener(
+    'change',
+    function (e) {
+      var form = e.target && e.target.closest && e.target.closest('form');
+      if (!form || !isCallbackForm(form)) return;
+      if (form.dataset.ivcsBfcacheLock === '1') unlockAll();
     },
     true
   );
 
   window.addEventListener('pageshow', function (ev) {
-    if (!ev.persisted || !recentSubmit()) return;
+    if (!ev.persisted) return;
+    // Back/forward from FormSubmit or /thank-you: the page comes back with the button still locked.
+    if (!recentSubmit()) {
+      if (submitPending || document.querySelector('form[data-ivcs-locked="1"]')) unlockAll();
+      return;
+    }
     document.querySelectorAll('form').forEach(function (form) {
       if (!isCallbackForm(form)) return;
       form.dataset.ivcsBfcacheLock = '1';
-      lockForm(form, 'Sending…');
+      lockButton(form, 'Sending\u2026');
     });
+    var wait = Math.max(0, COOLDOWN_MS - lastSubmitAge());
+    if (unlockTimer) clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(unlockAll, wait);
   });
 
   window.ivcsCallbackForm = {
     isCallbackForm: isCallbackForm,
-    payloadFromForm: payloadFromForm,
     COOLDOWN_MS: COOLDOWN_MS,
     SS_LAST_SUBMIT: SS_LAST_SUBMIT
   };
