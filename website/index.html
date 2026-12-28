@@ -11,6 +11,7 @@
   <script defer src="/js/top-callbar.js"></script>
   <script defer src="/js/meta-pixel.js"></script>
   <script defer src="/js/google-ads.js"></script>
+  <script defer src="/js/callback-form.js?v=1"></script>
   <script defer src="/js/email.js?v=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1400,7 +1401,7 @@ footer a:not([class]),footer a:not([class]):visited{color:rgba(255,255,255,.85);
     <h3 class="cta-sub">Prefer we call you?</h3>
     <p class="cta-lead">Leave your name and number, and we&#39;ll call you back at a time that works for you. No apps, no accounts, no waiting on hold.</p>
     <div class="callback-box">
-      <form id="callbackForm" class="ph-no-capture" action="https://formsubmit.co/ivcounselingservices@gmail.com" method="POST">
+      <form id="callbackForm" class="ph-no-capture" data-callback-form="home-cta" action="https://formsubmit.co/ivcounselingservices@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New callback request from Illinois Valley Counseling website">
         <input type="hidden" name="_template" value="box">
         <input type="hidden" name="_captcha" value="false">
@@ -1566,18 +1567,6 @@ footer a:not([class]),footer a:not([class]):visited{color:rgba(255,255,255,.85);
   closeMenu.addEventListener('click', closeM);
   menuOverlay.addEventListener('click', closeM);
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM));
-
-  // Callback form success state
-  const form = document.getElementById('callbackForm');
-  const success = document.getElementById('formSuccess');
-  if (form) {
-    form.addEventListener('submit', function() {
-      setTimeout(function() {
-        form.style.display = 'none';
-        success.style.display = 'block';
-      }, 100);
-    });
-  }
 
   // Enhanced callback scroll: bring entire form into view smoothly
   function scrollToCallback() {

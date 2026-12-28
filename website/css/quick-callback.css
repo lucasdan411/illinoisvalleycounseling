@@ -1,4 +1,6 @@
 /* Quick callback block: call button + short form, shown in the first screen and near the bottom. */
+.ivcs-callback-error{margin:.75rem 0 0;padding:.65rem .75rem;border-radius:10px;background:#fdecea;border:1px solid #e8b4b0;color:#6b1f1a;font-size:.88rem;line-height:1.5}
+html[data-theme="dark"] .ivcs-callback-error{background:#3a2220;border-color:#5c3530;color:#f5d0cc}
 .qcb{background:#fff;color:#1f2d2b;border:1px solid rgba(26,95,90,.18);border-radius:16px;box-shadow:0 6px 22px rgba(15,61,58,.10);padding:1.1rem 1.1rem 1rem;margin:1rem 0 1.5rem;max-width:640px;text-align:left;scroll-margin-top:110px}
 .qcb .qcb-title{font-family:'Inter',sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 .7rem;color:#1f2d2b!important;line-height:1.35}
 .qcb-call{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;box-sizing:border-box;background:#1a5f5a;color:#fff!important;text-decoration:none;font-weight:700;font-size:1.05rem;padding:.85rem 1rem;border-radius:50px}
