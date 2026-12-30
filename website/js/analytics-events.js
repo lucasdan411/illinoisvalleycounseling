@@ -41,7 +41,7 @@
     var q = new URLSearchParams(window.location.search);
     var ref = document.referrer || '';
     var rh = refHost(ref);
-    var internal = rh === 'illinoisvalleycounseling.com' || rh === 'formsubmit.co';
+    var internal = rh === 'illinoisvalleycounseling.com';
     var a = {
       utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
       utm_campaign: q.get('utm_campaign') || '', utm_term: q.get('utm_term') || '', utm_content: q.get('utm_content') || '',

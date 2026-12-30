@@ -1,4 +1,4 @@
-/* Callback forms: native POST to FormSubmit's classic endpoint, submit lock, bfcache guard.
+/* Callback forms: native POST to /api/callback (stored in D1, email forwarded server-side), submit lock, bfcache guard.
  * On the first valid submit the browser sends the form normally (no fetch / AJAX). Right after that,
  * the submit button is disabled and shows "Sending...", and any later submit is blocked until the page
  * unloads, or until about 10s pass after a back/forward-cache restore, or the visitor edits a field.

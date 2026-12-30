@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Local verification for callback-form.js (native POST, FormSubmit mocked, no real emails).
+ * Local verification for callback-form.js (native POST to /api/callback, storage + email mocked, no real emails).
  * Usage: npm install && npx playwright install chromium && npm run test:callback-form
  */
 import assert from 'node:assert/strict';
@@ -17,7 +17,9 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const FORM_LABEL = 'AW-18513555206/neEhCKDX3KMdEIbe-ftE';
 const IPHONE = devices['iPhone 13'];
 
-let posts = []; // { url, body, contentType }
+let posts = []; // browser POSTs { url, body, contentType }
+let emailPosts = []; // simulated server-side FormSubmit forwards
+let storedRows = [];
 let ajaxPosts = 0;
 
 function contentType(filePath) {
@@ -27,9 +29,65 @@ function contentType(filePath) {
   return 'application/octet-stream';
 }
 
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString()));
+    req.on('error', reject);
+  });
+}
+
+function handleCallbackPost(body, res) {
+  posts.push({
+    url: `${BASE}/api/callback`,
+    body,
+    contentType: 'application/x-www-form-urlencoded',
+  });
+  const params = new URLSearchParams(body);
+  if (params.get('website')) {
+    res.writeHead(303, { Location: `${BASE}/thank-you#callback-success` });
+    res.end();
+    return;
+  }
+  const name = (params.get('name') || '').trim();
+  const phone = (params.get('phone') || '').trim();
+  if (!name || !phone) {
+    res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<p>Please enter your name and phone number.</p>');
+    return;
+  }
+  const row = {
+    name,
+    phone,
+    office: params.get('office') || '',
+    page: params.get('page') || '',
+    form_location: params.get('form_location') || '',
+  };
+  storedRows.push(row);
+  const mail = new URLSearchParams({
+    _subject: 'New callback request from Illinois Valley Counseling website',
+    _template: 'box',
+    _captcha: 'false',
+    name,
+    phone,
+    page: row.page || '(unknown page)',
+  });
+  if (row.office) mail.set('office', row.office);
+  if (row.form_location) mail.set('form_location', row.form_location);
+  emailPosts.push({ url: 'https://formsubmit.co/ivcounselingservices@gmail.com', body: mail.toString() });
+  res.writeHead(303, { Location: `${BASE}/thank-you#callback-success` });
+  res.end();
+}
+
 function createServer() {
-  return http.createServer((req, res) => {
+  return http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', BASE);
+    if (req.method === 'POST' && url.pathname === '/api/callback') {
+      const body = await readBody(req);
+      handleCallbackPost(body, res);
+      return;
+    }
     let filePath = path.join(WEB_ROOT, decodeURIComponent(url.pathname));
     if (url.pathname === '/') filePath = path.join(WEB_ROOT, 'index.html');
     if (!filePath.startsWith(WEB_ROOT)) {
@@ -132,6 +190,8 @@ async function runBrowserTests(browser) {
   // 1. iPhone: top form on the Ottawa page, 5 rapid taps -> exactly one native POST with name and phone.
   {
     posts = [];
+    emailPosts = [];
+    storedRows = [];
     ajaxPosts = 0;
     const { context, page } = await newPage(browser);
     await page.goto(`${BASE}/counseling-ottawa-il/?gclid=TEST`);
@@ -167,14 +227,19 @@ async function runBrowserTests(browser) {
     await page.waitForTimeout(500);
     assert.equal(posts.length, 1, `exactly one POST on 5 rapid taps (got ${posts.length})`);
     assert.equal(ajaxPosts, 0, 'no AJAX endpoint used');
-    assert.equal(posts[0].url, 'https://formsubmit.co/ivcounselingservices@gmail.com', 'classic endpoint');
+    assert.match(posts[0].url, /\/api\/callback$/, 'posts to site callback API');
     assert.match(posts[0].contentType, /application\/x-www-form-urlencoded/, 'native urlencoded POST');
     const sent = new URLSearchParams(posts[0].body);
     assert.equal(sent.get('name'), 'Test User', 'POST body contains name');
     assert.equal(sent.get('phone'), '8155551234', 'POST body contains phone');
     assert.equal(sent.get('office'), 'Ottawa');
-    assert.equal(sent.get('_next'), 'https://illinoisvalleycounseling.com/thank-you', '_next kept for classic redirect');
-    assert.equal(sent.get('_captcha'), 'false');
+    assert.ok(!sent.get('_next'), 'browser POST does not include FormSubmit _next');
+    assert.equal(storedRows.length, 1, 'stored in D1 (simulated)');
+    assert.equal(emailPosts.length, 1, 'notification email forwarded server-side');
+    const mail = new URLSearchParams(emailPosts[0].body);
+    assert.equal(mail.get('name'), 'Test User');
+    assert.equal(mail.get('phone'), '8155551234');
+    assert.equal(mail.get('_captcha'), 'false');
     const events = await page.evaluate(() => sessionStorage.getItem('__test_events'));
     assert.equal(events, '1', 'ivcs:callback-submitted fired exactly once');
     assert.equal(await page.evaluate(() => sessionStorage.getItem('ivcs_gads_callback_form')), '1', 'Google Ads flag set before redirect');
