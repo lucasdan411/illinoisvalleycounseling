@@ -1,3 +1,6 @@
+/* Hidden honeypot field for callback forms */
+.ivcs-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+
 /* Quick callback block: call button + short form, shown in the first screen and near the bottom. */
 .ivcs-callback-error{margin:.75rem 0 0;padding:.65rem .75rem;border-radius:10px;background:#fdecea;border:1px solid #e8b4b0;color:#6b1f1a;font-size:.88rem;line-height:1.5}
 html[data-theme="dark"] .ivcs-callback-error{background:#3a2220;border-color:#5c3530;color:#f5d0cc}

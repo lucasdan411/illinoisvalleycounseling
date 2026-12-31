@@ -1,0 +1,7 @@
+name = "illinois-valley-counseling"
+compatibility_date = "2026-09-28"
+pages_build_output_dir = "."
+
+[vars]
+NOTIFY_EMAIL = "ivcounselingservices@gmail.com"
+SITE_ORIGIN = "https://illinoisvalleycounseling.com"
