@@ -30,3 +30,6 @@ ALTER TABLE public.ivcs_callback_submissions ENABLE ROW LEVEL SECURITY;
 
 COMMENT ON TABLE public.ivcs_callback_submissions IS
   'Callback requests from illinoisvalleycounseling.com; written by Cloudflare Pages Function with service_role only.';
+-- Match production grants: service_role can read and write; public roles cannot.
+REVOKE ALL ON TABLE public.ivcs_callback_submissions FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.ivcs_callback_submissions TO service_role;

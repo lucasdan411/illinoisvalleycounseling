@@ -1,5 +1,5 @@
 /**
- * POST /api/callback — validate, store in Supabase (service role), forward email via FormSubmit.
+ * POST /api/callback — validate, store in Supabase (service role), send office email via Cloudflare Email Service.
  */
 
 const NOTIFY_EMAIL_DEFAULT = 'ivcounselingservices@gmail.com';
@@ -141,46 +141,35 @@ async function updateSubmission(env, id, patch) {
   }
 }
 
-async function forwardToFormSubmit(env, fields) {
-  const email = env.NOTIFY_EMAIL || NOTIFY_EMAIL_DEFAULT;
-  const origin = siteOrigin(env);
-  const params = new URLSearchParams({
-    _subject: 'New callback request from Illinois Valley Counseling website',
-    _template: 'box',
-    _captcha: 'false',
-    name: fields.name,
-    phone: fields.phone,
-    page: fields.page || '(unknown page)',
-  });
-  if (fields.office) params.set('office', fields.office);
-  if (fields.interest) params.set('interest', fields.interest);
-  if (fields.preferred_time) params.set('preferred_time', fields.preferred_time);
-  if (fields.form_location) params.set('form_location', fields.form_location);
-
-  const res = await fetch(`https://formsubmit.co/${email}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Accept: 'text/html,application/xhtml+xml',
-      Origin: origin,
-      Referer: `${origin}/`,
-    },
-    body: params.toString(),
-    redirect: 'manual',
-  });
-
-  if (res.status === 200 || res.status === 302) {
-    return { ok: true };
+async function sendViaCloudflareEmail(env, fields) {
+  if (!env.EMAIL_SENDER) {
+    return { ok: false, error: 'EMAIL_SENDER binding missing' };
   }
-  const detail = await res.text().catch(() => '');
-  return { ok: false, error: `FormSubmit HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : ''}` };
+  const res = await env.EMAIL_SENDER.fetch('https://ivcs-callback-email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: fields.name,
+      phone: fields.phone,
+      office: fields.office || '',
+      interest: fields.interest || '',
+      preferred_time: fields.preferred_time || '',
+      page: fields.page || '',
+      form_location: fields.form_location || '',
+    }),
+  });
+  let payload = null;
+  try { payload = await res.json(); } catch {}
+  if (res.ok && payload && payload.ok) return { ok: true };
+  const detail = payload && payload.error ? String(payload.error) : '';
+  return { ok: false, error: 'Cloudflare email HTTP ' + res.status + (detail ? ': ' + detail.slice(0, 300) : '') };
 }
 
 async function sendNotificationEmail(env, fields) {
   let lastError = null;
   for (let attempt = 1; attempt <= EMAIL_RETRIES; attempt++) {
     try {
-      const mail = await forwardToFormSubmit(env, fields);
+      const mail = await sendViaCloudflareEmail(env, fields);
       if (mail.ok) return { ok: true, attempts: attempt };
       lastError = mail.error || 'unknown';
     } catch (err) {
