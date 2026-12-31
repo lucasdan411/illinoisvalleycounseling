@@ -8,3 +8,8 @@ pages_build_output_dir = "website"
 [vars]
 NOTIFY_EMAIL = "ivcounselingservices@gmail.com"
 SITE_ORIGIN = "https://illinoisvalleycounseling.com"
+
+[[services]]
+binding = "EMAIL_SENDER"
+service = "ivcs-callback-email"
+
