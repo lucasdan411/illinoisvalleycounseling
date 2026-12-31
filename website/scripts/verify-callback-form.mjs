@@ -234,7 +234,7 @@ async function runBrowserTests(browser) {
     assert.equal(sent.get('phone'), '8155551234', 'POST body contains phone');
     assert.equal(sent.get('office'), 'Ottawa');
     assert.ok(!sent.get('_next'), 'browser POST does not include FormSubmit _next');
-    assert.equal(storedRows.length, 1, 'stored in D1 (simulated)');
+    assert.equal(storedRows.length, 1, 'stored in database (simulated)');
     assert.equal(emailPosts.length, 1, 'notification email forwarded server-side');
     const mail = new URLSearchParams(emailPosts[0].body);
     assert.equal(mail.get('name'), 'Test User');

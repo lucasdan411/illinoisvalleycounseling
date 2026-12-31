@@ -6,6 +6,7 @@
 - **Live hosts:** `illinoisvalleycounseling.com`, `illinois-valley-counseling.pages.dev` (also `go.illinoisvalleycounseling.com`)
 - **GitHub repo / branch (source of truth):** `lucasdan411/illinoisvalleycounseling` / `gh-pages`
 - **Publish directory:** contents of `website/` (the practice site)
+- **Compatibility date:** `2026-09-28` (match the Pages project; see `website/wrangler.toml`)
 
 ### Important: Direct Upload, not Git-connected
 
@@ -36,15 +37,8 @@ The repository root contains pitch videos, strategy docs, and older assets. Thos
 - `www` should continue redirecting to apex (do not change DNS/custom domains unless asked)
 - Leave the Worker named `illinoisvalleycounseling` alone unless explicitly asked to change routing
 
-## Callback forms (D1 backup + `/api/callback`)
+## Callback forms (Supabase + `/api/callback`)
 
-Production callback forms POST to `/api/callback` (Pages Function in `website/functions/api/callback.js`), not directly to FormSubmit from the browser. Each submission is stored in D1 (`ivcs-callback-leads`, binding `CALLBACK_DB`) before the function forwards email server-side.
+Forms POST to `/api/callback`. The Pages Function stores leads in **Supabase** (`ivcs_callback_submissions` on project `srxlvmzmujkqmrnazykf`) and emails the office via **FormSubmit** server-side.
 
-**One-time Cloudflare setup** (if not already done):
-
-1. `npx wrangler d1 create ivcs-callback-leads`
-2. Apply `migrations/0001_callback_submissions.sql` with `wrangler d1 execute … --remote`
-3. Bind `CALLBACK_DB` on the **illinois-valley-counseling** Pages project (production + preview)
-4. Update `database_id` in repo `wrangler.toml` for local `pages dev`
-
-See [README.md](README.md) for listing submissions and local verification.
+**Before deploy:** apply the SQL migration in `supabase/migrations/` and set Pages env vars `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (see [README.md](README.md)).

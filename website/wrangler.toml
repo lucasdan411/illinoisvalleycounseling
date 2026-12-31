@@ -1,12 +1,7 @@
 name = "illinois-valley-counseling"
-compatibility_date = "2024-09-23"
+compatibility_date = "2026-09-28"
 pages_build_output_dir = "."
-
-[[d1_databases]]
-binding = "CALLBACK_DB"
-database_name = "ivcs-callback-leads"
-database_id = "00000000-0000-0000-0000-000000000000"
-migrations_dir = "../migrations"
 
 [vars]
 NOTIFY_EMAIL = "ivcounselingservices@gmail.com"
+SITE_ORIGIN = "https://illinoisvalleycounseling.com"
